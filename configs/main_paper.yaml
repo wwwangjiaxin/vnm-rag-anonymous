@@ -1,0 +1,19 @@
+translation_backbone: Qwen3-32B
+retrieval_encoder: CLIP-ViT-H/14
+image_description_model: Qwen3-VL-8B
+reranker: COMET-QE
+neighbor_size_k: 4
+fusion_weight_alpha: 0.90
+gate_strictness_lambda: 0.20
+max_input_length: 512
+max_output_length: 128
+decoding_algorithm: greedy
+temperature: 0.0
+top_p: 1.0
+hardware: 1x NVIDIA H100 80GB
+benchmarks:
+  vg: [bn, hi, ma, ha]
+  vg_challenge: [bn, hi, ma, ha]
+  loresmt: [ha, kr, ti]
+  ummt: [uy]
+  multi30k: [de, fr, cs]

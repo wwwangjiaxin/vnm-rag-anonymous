@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VNM-RAG Anonymous Code Release</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 920px; margin: 48px auto; padding: 0 24px; line-height: 1.58; color: #17202a; }
+    h1 { font-size: 34px; margin-bottom: 8px; }
+    h2 { margin-top: 32px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    code, pre { background: #f6f8fa; border-radius: 6px; }
+    code { padding: 2px 5px; }
+    pre { padding: 14px; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    .card { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+  </style>
+</head>
+<body>
+  <h1>VNM-RAG</h1>
+  <p><strong>Controlled Visual Evidence for Low-Resource Multimodal Translation</strong></p>
+  <div class="card">
+    <p>This anonymous page accompanies the submitted paper. The code release implements the paper-aligned VNM-RAG pipeline: CLIP-based Visual Neighbor Memory, leakage-aware filtering, copy-constrained prior distillation, local visual keyword hints, reliability-calibrated fallback restoration, and COMET-QE final selection.</p>
+    <p>Anonymous repository: <code>Replace this with the anonymized repository URL after mirroring</code></p>
+  </div>
+
+  <h2>Benchmarks</h2>
+  <table>
+    <tr><th>Benchmark</th><th>Directions</th></tr>
+    <tr><td>WMT24 Visual Genome test/challenge</td><td>en-&gt;bn/hi/ma/ha</td></tr>
+    <tr><td>LoResMT</td><td>en-&gt;ha/kr/ti</td></tr>
+    <tr><td>UMMT</td><td>en-&gt;uy</td></tr>
+    <tr><td>Multi30K</td><td>en-&gt;de/fr/cs</td></tr>
+  </table>
+
+  <h2>Paper-aligned configuration</h2>
+  <table>
+    <tr><th>Item</th><th>Setting</th></tr>
+    <tr><td>Translation backbone</td><td>Qwen3-32B</td></tr>
+    <tr><td>Retrieval encoder</td><td>CLIP-ViT-H/14</td></tr>
+    <tr><td>Image description model</td><td>Qwen3-VL-8B</td></tr>
+    <tr><td>Reranker</td><td>COMET-QE</td></tr>
+    <tr><td>Neighbor size</td><td>k = 4</td></tr>
+    <tr><td>Fusion weight</td><td>alpha = 0.90</td></tr>
+    <tr><td>Gate strictness</td><td>lambda = 0.20</td></tr>
+    <tr><td>Decoding</td><td>greedy, max output length 128, temperature 0.0, top-p 1.0</td></tr>
+  </table>
+
+  <h2>Quick start</h2>
+  <pre><code>bash run.sh \
+  --dataset vg \
+  --langs "bn hi ma ha" \
+  --split test \
+  --data-root /path/to/vnm_data \
+  --clip-path /path/to/CLIP-ViT-H-14 \
+  --vlm-path /path/to/Qwen3-VL-8B \
+  --llm-path /path/to/Qwen3-32B \
+  --topk 4 \
+  --prior-k 4 \
+  --alpha 0.90</code></pre>
+</body>
+</html>
